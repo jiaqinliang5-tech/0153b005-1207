@@ -2,11 +2,11 @@
 
 ## 研究問題
 
-兒童的就寢時間與夜間睡眠時數，和生長激素分泌效率以及成為高個子的機率有什麼關係？
+兒童的就寢時段與夜間睡眠長度，會不會透過生長激素的分泌節律，影響之後的身高表現？
 
 ## 資料集說明
 
-這份小型彙整資料集包含就寢時間區間、對應的夜間生長激素分泌效率 (%)，以及不同睡眠時數成為 3 歲高個子（≥ P75）的勝算比 (aOR)。資料整理自公開研究文獻（Kawai et al., 2025, *JCEM*）與生理節律衛教資料。
+整理就寢時段對應的生長激素分泌效率（示意數據，供課程視覺化）、台灣 1–3 歲幼兒晚睡比例對照，以及 Kawai et al. (2025) *JCEM* 世代研究中的夜間睡眠時數與身高勝算比（aOR）。
 
 ## 使用的 Python 工具
 
@@ -16,74 +16,69 @@
 
 ## 分析結果
 
-### 圖一：不同就寢時間對應之生長激素分泌效率 (%)
+### 圖一：就寢時間與生長激素脈衝效率
 
 
 
 ```mermaid
 xychart-beta
-    title "不同就寢時間對應之生長激素分泌效率 (%)"
+    title "就寢時間與生長激素脈衝效率 (%)"
     x-axis ["21:00-21:30", "22:00-22:30", "23:00-23:30", "00:00以後"]
-    y-axis "生長激素分泌效率 (%)" 0 --> 110
+    y-axis "分泌效率 (%)" 0 --> 110
     bar [100, 82.5, 55, 35]
 ```
 
-### 圖二：夜間連續睡眠時數與 3 歲成為高個子（≥ P75）勝算比
+### 圖二：台灣 1–3 歲幼兒晚上 10 點後就寢比例
 
 
 
 ```mermaid
 xychart-beta
-    title "夜間連續睡眠時數 vs. 成為高個子勝算比 (aOR)"
-    x-axis ["≤9.0小時", "9.5-10.0小時", "10.5-11.0小時", "≥11.5小時"]
-    y-axis "調整後勝算比 (aOR)" 0.9 --> 1.3
-    bar [1.00, 1.09, 1.09, 1.25]
+    title "台灣 1–3 歲幼兒晚睡比例 (%)"
+    x-axis ["1歲", "2歲", "3歲", "3歲(睡眠不足)"]
+    y-axis "比例 (%)" 0 --> 85
+    bar [48.3, 54.3, 57.8, 73.7]
 ```
 
 ## 我能解釋的三段程式碼
 
-### 1. 讀取 CSV 檔案
+### 1. 載入彙整表
 
 ```python
-df = pd.read_csv('data/sleep_height_summary.csv')
+loaded_gh = pd.read_csv("data/gh_sleep_summary.csv")
 ```
 
-這行會讀取 CSV 檔案，並把表格存成名為 `df` 的 pandas DataFrame。
 
-### 2. 計算平均值
+
+### 2. 算平均效率
 
 ```python
-df['GH_Efficiency'].mean()
+round(loaded_gh["gh_pulse_rate"].mean(), 2)
 ```
 
-這行會選出 `GH_Efficiency` 欄位並計算它的平均值。
+抓出 `gh_pulse_rate` 這欄算平均，留到小數點後兩位。
 
-### 3. 繪製長條圖
+### 3. 畫折線圖看趨勢
 
 ```python
-plt.bar(df['Bedtime'], df['GH_Efficiency'])
+ax.plot(loaded_gh["bedtime_slot"], loaded_gh["gh_pulse_rate"], marker="o", linewidth=2)
 ```
 
-這行會畫出長條圖，把就寢時間放在 X 軸，生長激素分泌效率放在 Y 軸。
+用折線把各個就寢時段連起來，比較早睡跟晚睡的差距。
 
 ## 我如何使用生成式 AI
 
-我原本把含 `<script>` 的 HTML 貼進 GitHub，結果只顯示程式碼。詢問 AI 後，我了解 GitHub 不會執行 Markdown 裡的 JavaScript，並學會改用 Mermaid `xychart-beta` 或直接匯出 PNG 圖片放進 `images/`。
+一開始我把含 `<script>` 的 HTML 貼上 GitHub，結果只看到原始碼。問過 AI 之後才搞清楚 GitHub 不會跑 Markdown 裡的 JavaScript，後來改用 Mermaid 搭配匯出到 `images/` 的圖檔，也順便把圖表與程式改寫成自己的版本。
 
 ## 我的學習心得
 
-我學會如何讀取 CSV 檔案、計算簡單統計、繪製圖表、整理 GitHub 儲存庫，以及用自己的話解釋 Python 程式碼。
+這次最收穫的是把資料清理、畫圖跟檔案路徑對齊串起來，也學會用自己的話講清楚每一段程式在做什麼。
 
 ## 筆記本連結
 
-[開啟 Jupyter 筆記本](notebook/project.ipynb)
+- [Google Colab 公開連結]([貼上你的Colab公開連結](https://colab.research.google.com/drive/1njEI27svwjPdl8Q2-9HW9UfErzYqSHo5?usp=sharing))
 
-## 我的 Colab 筆記本
 
-繳交的筆記本也可以在這裡檢視：
 
-[開啟我的 Colab 筆記本](貼上你的Colab公開連結)
-
-> 請記得將 Google Drive 共用設定改為 **知道連結的任何人 → 檢視者**，老師才能順利開啟筆記本。
 
 
