@@ -76,7 +76,8 @@ ax.plot(loaded_gh["bedtime_slot"], loaded_gh["gh_pulse_rate"], marker="o", linew
 
 ## 筆記本連結
 
-- [Google Colab 公開連結]([貼上你的Colab公開連結](https://colab.research.google.com/drive/1njEI27svwjPdl8Q2-9HW9UfErzYqSHo5?usp=sharing))
+- [Google Colab 公開連結]([https://colab.research.google.com/drive/1njEI27svwjPdl8Q2-9HW9UfErzYqSHo5?usp=sharing}
+- 
 
 
 
