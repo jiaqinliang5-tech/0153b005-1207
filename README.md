@@ -18,7 +18,7 @@
 
 ### 圖一：不同就寢時間對應之生長激素分泌效率 (%)
 
-![不同就寢時間對應之生長激素分泌效率](images/figure1_bedtime_gh.png)
+
 
 ```mermaid
 xychart-beta
@@ -30,7 +30,7 @@ xychart-beta
 
 ### 圖二：夜間連續睡眠時數與 3 歲成為高個子（≥ P75）勝算比
 
-![夜間連續睡眠時數與成為高個子勝算比](images/figure2_sleep_height_aor.png)
+
 
 ```mermaid
 xychart-beta
